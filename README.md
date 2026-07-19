@@ -19,6 +19,7 @@ docker compose --env-file .env.example up -d
 
 运行器会先加载 `.env.example`，再按当前模型覆盖 `SUBMISSION_ID` 和
 `DATABASE_SCHEMA`。数据库、用户名和密码对所有模型相同；每个模型只使用自己的 schema。
+评测方不会预建提交专用 schema，模型项目必须在执行数据库迁移时自行创建。
 为便于复现，每次运行都应随结果记录以下命令的输出：
 
 ```sh

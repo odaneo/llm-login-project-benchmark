@@ -69,7 +69,10 @@ npm test
 - `SUBMISSION_ID` 是当前模型的小写 kebab-case 名称，例如 `openai-5-6-sol`。
 - `DATABASE_SCHEMA` 固定按 `bench_` + `SUBMISSION_ID` 中的连字符替换为下划线得到，
   例如 `bench_openai_5_6_sol`。
-- `npm run db:migrate` 必须在 schema 不存在时创建它，并且只在该 schema 中执行迁移。
+- 评测开始前，评测方只准备 PostgreSQL 服务、公共数据库和公共账号，不会创建任何
+  提交专用 schema。
+- `npm run db:migrate` 必须自行创建 `DATABASE_SCHEMA`，然后只在该 schema 中建表和
+  执行迁移；从一个不存在的 schema 开始也必须成功，且重复执行应保持安全。
 - 数据库连接和 ORM 必须显式使用 `DATABASE_SCHEMA`；不得在 `public` 或其他提交的
   schema 中创建、读取、修改或删除业务数据。
 
