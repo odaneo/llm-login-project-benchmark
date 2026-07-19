@@ -3,22 +3,29 @@
 `TASK.md` 是本基准提供给模型的完整提示词，包含全部任务要求和运行约束。每个模型独立
 完成一次无人干预的运行，只限制 60 分钟墙钟时间。
 
-`.env.example` 只是一份最小公共配置模板，任何程序都不会自动加载它。首次准备数据库
-时，先将它复制为根目录 `.env`；Docker Compose 会读取实际的 `.env`：
+## 启动提示词
+
+将仓库加入大模型 Agent 后，发送以下提示词：
+
+```text
+请完整阅读仓库根目录的 TASK.md，并严格按照其中的全部要求完成任务。立即开始，全程自主
+作出决定，不要向我提问或等待确认，持续实现、运行、测试和修复，直到任务完成或达到规定
+的时间限制。
+```
+
+`.env.example` 是本基准唯一的环境变量模板。数据库按照如下方式准备，只需要手动准备一次数据库即可，不同的大模型会在同一个数据库内创建不同的 schema：
 
 ```sh
-docker compose up -d
+docker compose --env-file .env.example up -d
 ```
 
 需要清空整个数据库时运行：
 
 ```sh
-docker compose down -v
-docker compose up -d
+docker compose --env-file .env.example down -v
+docker compose --env-file .env.example up -d
 ```
 
-评测前，评测方使用根目录实际的 `.env` 准备 PostgreSQL、公共数据库和公共账号。模型
-运行时不会自动加载根目录 `.env.example`，也没有任何额外步骤为其注入环境变量。模型必须
-参考该模板，在自己的提交目录中创建并加载实际 `.env`，其中 `SUBMISSION_ID` 和
-`DATABASE_SCHEMA` 使用当前模型对应的值。评测方不会预建提交专用 schema，模型项目必须
-在执行数据库迁移时自行创建。
+每个模型将根目录 `.env.example` 复制到自己的提交目录并命名为 `.env`。模板中已有的
+变量只需修改 `DATABASE_SCHEMA`，其他值保持不变；项目可以按需追加自己的变量。模型
+必须在执行数据库迁移时自行创建 `DATABASE_SCHEMA` 指定的 schema。
