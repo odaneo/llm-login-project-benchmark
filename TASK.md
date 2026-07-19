@@ -65,7 +65,8 @@ npm test
 方式，不得要求人工补充后才能执行评测命令。程序应通过 `process.env` 读取环境变量，
 也不得改变公共变量的既定含义。
 
-数据库名称、用户名、密码、地址和端口对所有模型完全相同。唯一不同的是 schema：
+数据库名称、用户名、密码、地址和端口对所有模型完全相同，这些固定配置统一记录在仓库
+根目录的 `.env.example` 文件中。唯一不同的是 schema：
 
 - `SUBMISSION_ID` 是当前模型的小写 kebab-case 名称，例如 `openai-5-6-sol`。
 - `DATABASE_SCHEMA` 固定按 `bench_` + `SUBMISSION_ID` 中的连字符替换为下划线得到，
