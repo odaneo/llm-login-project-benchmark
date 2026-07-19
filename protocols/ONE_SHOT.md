@@ -10,4 +10,9 @@ Represent every text file as a repeatable block in this exact format:
 <file contents>
 === END FILE ===
 
+Use only forward-slash paths below `workspace/`. Absolute paths, backslashes,
+empty segments, `.` or `..` segments, duplicate paths, and paths outside
+`workspace/` are rejected. File contents must not contain a line exactly equal
+to `=== END FILE ===`.
+
 Do not use Markdown fences or include prose outside these blocks.

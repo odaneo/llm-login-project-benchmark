@@ -2,6 +2,10 @@
   "version": 1,
   "workspace": "workspace",
   "agentTimeoutMinutes": 60,
+  "runtime": {
+    "node": "22.x",
+    "npm": "10.x"
+  },
   "ports": {
     "frontend": 5173,
     "backend": 3000,
