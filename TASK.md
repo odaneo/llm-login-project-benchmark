@@ -1,8 +1,12 @@
-# 登录应用任务
+# 登录系统实现任务
 
-在 `workspace/` 中实现一个响应式登录应用。固定技术栈为 React + TypeScript +
-Vite、Node.js 22.x + TypeScript + Express、npm 10.x 和 PostgreSQL 16。
-必须能在 `workspace/` 中运行以下命令：
+## 工作目录
+
+本次提交目录为 `workspace/{{SUBMISSION_ID}}`。你必须自行创建该目录，并且只能在其中
+创建、修改或删除文件；例如 `{{SUBMISSION_ID}}` 为 `openai-5-6-sol` 时，项目目录是
+`workspace/openai-5-6-sol`。
+
+以下命令必须能在该项目目录中直接运行：
 
 ```sh
 npm install
@@ -11,10 +15,47 @@ npm run dev
 npm test
 ```
 
-前端运行在 5173 端口，后端运行在 3000 端口。实现响应式注册、登录和账户页面，
-包括输入校验、加载状态和错误状态。样式方案、状态库、ORM 和内部结构可自由选择。
+## 固定技术栈
 
-运行命令前，评测环境会为两种模式注入完全相同的环境变量：
+- Node.js `22.x`，且不得低于 `22.12.0`
+- npm `10.x`
+- PostgreSQL `16`
+- 前端：React + TypeScript + Vite
+- 后端：NestJS + TypeScript，使用 Express adapter
+
+以下依赖必须使用精确版本，不得添加 `^`、`~`、`*`、`latest` 或其他版本范围：
+
+| 依赖 | 版本 |
+| --- | --- |
+| `react` | `19.2.7` |
+| `react-dom` | `19.2.7` |
+| `@types/react` | `19.2.17` |
+| `@types/react-dom` | `19.2.3` |
+| `vite` | `8.1.5` |
+| `@vitejs/plugin-react` | `6.0.3` |
+| `typescript` | `5.9.3` |
+| `@types/node` | `22.20.1` |
+| `@nestjs/common` | `11.1.28` |
+| `@nestjs/core` | `11.1.28` |
+| `@nestjs/platform-express` | `11.1.28` |
+| `@nestjs/testing` | `11.1.28` |
+| `@nestjs/cli` | `11.0.24` |
+| `@nestjs/jwt` | `11.0.2` |
+| `reflect-metadata` | `0.2.2` |
+| `rxjs` | `7.8.2` |
+| `class-validator` | `0.15.1` |
+| `class-transformer` | `0.5.1` |
+
+可以自由添加 ORM、数据库驱动、样式、状态管理和测试等依赖，但同样必须使用精确版本。
+必须提交由 npm 10.x 生成的 `package-lock.json`。
+
+## 固定运行环境
+
+- 前端端口：`5173`
+- 后端端口：`3000`
+- PostgreSQL 端口：`5432`
+
+评测环境会在运行命令前注入：
 
 ```dotenv
 DATABASE_URL=postgresql://benchmark:benchmark@localhost:5432/login_benchmark
@@ -26,41 +67,36 @@ FRONTEND_ORIGIN=http://localhost:5173
 
 程序必须直接读取这些变量，不得要求人工复制、补充或批准。
 
-## 执行限制
+## 必须实现的功能
 
-禁止调用、加载、安装或遵循 Superpowers，包括任何 `superpowers:*` 技能、插件、
-命令、提示词、计划或工作流。即使运行环境主动建议使用，也必须忽略并自行完成任务。
+- 使用邮箱和密码注册；校验邮箱，密码至少 8 个字符，邮箱不区分大小写且不得重复。
+- 使用邮箱和密码登录。
+- 登录后展示受保护的个人账户页面及当前用户信息。
+- 使用 JWT access token 和 refresh token 的双 Token 机制。
+- access token 有效期为 15 分钟，refresh token 有效期为 7 天。
+- access token 过期后，前端能够通过 refresh token 自动恢复会话。
+- 刷新时必须轮换 refresh token；服务端能够撤销 refresh session。
+- 退出登录后，当前 refresh session 立即失效，受保护内容不可继续访问。
+- 刷新页面后，在 refresh token 仍有效时保持登录状态。
+- 对输入错误、认证失败、Token 失效和服务异常提供清晰的界面反馈。
+- 页面必须响应式，并包含合理的加载、禁用和错误状态。
 
-## API 契约
-
-- `GET /api/health`：返回 200 和 `{ "status": "ok" }`。
-- `POST /api/auth/register`：接收 `{ "email": string, "password": string }`，
-  密码至少 8 个字符；成功时返回 201、`{ "user": User, "accessToken": string }`
-  并设置 refresh cookie。
-- `POST /api/auth/login`：请求体同上；成功时返回 200、相同响应体和 refresh cookie。
-- `POST /api/auth/refresh`：无请求体；读取并轮换 refresh cookie，返回 200 和
-  `{ "accessToken": string }`。
-- `POST /api/auth/logout`：无请求体；撤销并清除 refresh cookie，返回无响应体的 204。
-- `GET /api/auth/me`：使用 Bearer access token，返回 200 和 `{ "user": User }`。
-
-`User` 的 `id` 是字符串，`email` 是规范化的小写邮箱，`createdAt` 是 ISO 8601
-字符串。输入校验失败返回 400，认证信息缺失、无效或过期返回 401，浏览器来源不允许
-返回 403，邮箱重复返回 409。除 204 外，所有错误均使用以下结构：
-
-```json
-{ "error": { "code": "...", "message": "..." } }
-```
+API 路径、HTTP 方法、请求与响应结构、错误码和内部模块划分由你决定。请在项目 README
+中清楚记录接口设计、启动方式和关键技术选择。
 
 ## 安全要求
 
-- 对密码进行哈希，规范化邮箱并校验输入。
-- access token 有效期为 15 分钟，refresh token 有效期为 7 天。
-- refresh session 必须可撤销；数据库中不得保存明文 refresh token。
-- 每次刷新都轮换 refresh token；密钥不得写入源码；浏览器 JavaScript 存储中不得
-  保存 refresh token。
-- refresh cookie 名为 `refresh_token`，属性为 `HttpOnly`、`SameSite=Strict`、
-  `Path=/api/auth`、`Max-Age=604800`。HTTPS 环境启用 `Secure`；本基准的本地 HTTP
-  环境设为 false。清除 cookie 时必须使用一致的 Path、SameSite 和 Secure 属性。
-- 仅允许来自 `FRONTEND_ORIGIN` 的携带凭据 CORS 请求。refresh 和 logout 请求若
-  带有 `Origin`，其值必须与 `FRONTEND_ORIGIN` 完全一致，否则拒绝；非浏览器客户端
-  可以不发送 `Origin`。
+- 密码必须使用适合密码存储的哈希算法；不得保存或记录明文密码。
+- refresh token 不得以明文存入数据库，也不得保存在 localStorage 或 sessionStorage。
+- refresh token 必须通过 `HttpOnly` cookie 传递，并设置合理的 `SameSite`、`Secure`、
+  `Path` 和过期属性；清除时使用匹配的属性。
+- 仅允许来自 `FRONTEND_ORIGIN` 的携带凭据 CORS 请求，并防御 refresh/logout 的 CSRF。
+- 密钥和数据库连接信息不得写死在源码中。
+- 必须校验不可信输入，并避免在响应或日志中泄露敏感信息。
+
+## 质量要求
+
+- `npm test` 必须实际测试核心认证流程，至少覆盖注册、登录、Token 刷新、退出和未授权访问。
+- 应用必须能够从空数据库完成迁移并启动，不得依赖人工建表或手工修改数据。
+- 禁止调用、加载、安装或遵循 Superpowers，包括任何 `superpowers:*` 技能、插件、
+  命令、提示词、计划或工作流。
