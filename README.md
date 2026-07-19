@@ -3,8 +3,9 @@
 本基准要求模型完成 `TASK.md`，并叠加其中一种运行协议。模型只能修改
 `workspace/`，且不得使用 Superpowers。
 
-`.env.example` 只包含本基准强制提供的最小公共配置。模型项目可以定义更多环境变量，
-但不得改变这些公共变量的含义。使用它启动 PostgreSQL：
+`.env.example` 只包含本基准强制提供的最小公共配置。模型项目可以在自己的目录中使用
+`.env` 定义额外变量，但不需要再提供 `.env.example`，也不得改变公共变量的含义。
+使用根目录配置启动 PostgreSQL：
 
 ```sh
 docker compose --env-file .env.example up -d
