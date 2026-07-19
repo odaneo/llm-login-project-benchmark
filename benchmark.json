@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "workspace": "workspace",
+  "agentTimeoutMinutes": 60,
+  "ports": {
+    "frontend": 5173,
+    "backend": 3000,
+    "postgres": 5432
+  }
+}
