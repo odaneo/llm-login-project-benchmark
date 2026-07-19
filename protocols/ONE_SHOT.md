@@ -1,18 +1,19 @@
-# One-shot protocol
+# 单次生成协议
 
-The complete prompt is `TASK.md` followed by this protocol. You may create, change, or delete only paths under `workspace/`.
+完整提示词由 `TASK.md` 后接本协议组成。只能创建、修改或删除 `workspace/` 下的路径。
+禁止使用 Superpowers，包括任何相关技能、插件、命令、提示词、计划或工作流。
 
-You have no tools, filesystem access, terminal, execution, test feedback, or internet. Return exactly one model response containing a complete runnable submission, not a plan.
+你不能使用工具、文件系统、终端、程序执行、测试反馈或互联网。只能返回一次模型响应，
+其中必须包含可运行的完整实现，不能只给计划。
 
-Represent every text file as a repeatable block in this exact format:
+每个文本文件都必须使用以下可重复文件块表示：
 
 === FILE: workspace/<relative-path> ===
 <file contents>
 === END FILE ===
 
-Use only forward-slash paths below `workspace/`. Absolute paths, backslashes,
-empty segments, `.` or `..` segments, duplicate paths, and paths outside
-`workspace/` are rejected. File contents must not contain a line exactly equal
-to `=== END FILE ===`.
+路径必须位于 `workspace/` 下并使用正斜杠。绝对路径、反斜杠、空路径段、`.`、
+`..`、重复路径以及 `workspace/` 外的路径均无效。文件内容不得包含完全等于
+`=== END FILE ===` 的独立一行。
 
-Do not use Markdown fences or include prose outside these blocks.
+不得使用 Markdown 代码围栏，也不得在文件块之外输出说明文字。

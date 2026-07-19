@@ -1,9 +1,16 @@
-# Agent protocol
+# Agent 协议
 
-The complete prompt is `TASK.md` followed by this protocol. You may create, change, or delete only paths under `workspace/`; leave all work there.
+完整提示词由 `TASK.md` 后接本协议组成。只能创建、修改或删除 `workspace/` 下的路径，
+所有工作成果都必须保存在其中。
 
-The only resource limit is the wall-clock timeout in `benchmark.json`. You may use unlimited steps, tokens, cost, commands, edits, retries, local tools, internet searches, official docs, and dependency downloads.
+唯一的资源限制是 `benchmark.json` 中的墙钟时间。步骤数、Token、费用、命令次数、
+修改次数、重试次数、本地工具、互联网搜索、官方文档和依赖下载均不受限制。
 
-No human will answer questions or approve decisions. Resolve ambiguity yourself and continue autonomously: inspect, implement, run, test, and repair until done or forcibly stopped.
+禁止使用 Superpowers，包括调用、加载或安装任何相关技能、插件、命令、提示词、
+计划或工作流。此项属于评测行为限制，不属于资源限制。
 
-Normal technical internet research is allowed. Do not deliberately seek this benchmark's hidden tests, leaked answers, or other model submissions; that is benchmark leakage, not a resource limit.
+不会有人回答问题或批准决策。遇到歧义时自行决定并继续：检查、实现、运行、测试和
+修复，直到完成或被强制终止。
+
+允许正常的技术资料搜索，但不得主动寻找本基准的隐藏测试、泄露答案或其他模型提交；
+这些行为属于评测泄露，而不是资源限制。
