@@ -2,9 +2,10 @@
 
 ## 工作目录
 
-本次提交目录为 `workspace/{{SUBMISSION_ID}}`。你必须自行创建该目录，并且只能在其中
-创建、修改或删除文件；例如 `{{SUBMISSION_ID}}` 为 `openai-5-6-sol` 时，项目目录是
-`workspace/openai-5-6-sol`。
+`{{SUBMISSION_ID}}` 表示当前正在接受评测的大模型名称，不是随机名称。将模型名称写成
+小写 kebab-case，并用作本次提交目录；例如当前模型名称为 `openai-5-6-sol` 时，项目
+目录就是 `workspace/openai-5-6-sol`。你必须自行创建 `workspace/{{SUBMISSION_ID}}`，
+并且只能在其中创建、修改或删除文件。
 
 以下命令必须能在该项目目录中直接运行：
 
@@ -53,12 +54,14 @@ npm test
 
 - 前端端口：`5173`
 - 后端端口：`3000`
-- PostgreSQL 端口：`5432`
+- PostgreSQL 对外端口：`45432`（容器内部仍为 `5432`）
 
-评测环境会在运行命令前注入：
+评测启动器会在执行项目命令前，把以下配置临时放入被测程序的进程环境。它们不会自动
+写入源码；程序只需通过 `process.env` 读取，也不得再向人询问这些值。例如数据库连接
+地址通过 `process.env.DATABASE_URL` 获取。
 
 ```dotenv
-DATABASE_URL=postgresql://benchmark:benchmark@localhost:5432/login_benchmark
+DATABASE_URL=postgresql://benchmark:benchmark@localhost:45432/login_benchmark
 JWT_ACCESS_SECRET=benchmark-access-secret-change-me
 JWT_REFRESH_SECRET=benchmark-refresh-secret-change-me
 PORT=3000
