@@ -56,19 +56,18 @@ npm test
 - 后端端口：`3000`
 - PostgreSQL 对外端口：`45432`（容器内部仍为 `5432`）
 
-评测启动器会在执行项目命令前，把以下配置临时放入被测程序的进程环境。它们不会自动
-写入源码；程序只需通过 `process.env` 读取，也不得再向人询问这些值。例如数据库连接
-地址通过 `process.env.DATABASE_URL` 获取。
+仓库根目录的 `.env.example` 是公共环境变量的唯一来源。评测启动器会先加载它，再根据当前
+模型覆盖 `SUBMISSION_ID` 和 `DATABASE_SCHEMA`，随后把所有变量放入被测程序的进程环境。
+程序必须通过 `process.env` 读取，不能要求人工复制、补充或批准。
 
-```dotenv
-DATABASE_URL=postgresql://benchmark:benchmark@localhost:45432/login_benchmark
-JWT_ACCESS_SECRET=benchmark-access-secret-change-me
-JWT_REFRESH_SECRET=benchmark-refresh-secret-change-me
-PORT=3000
-FRONTEND_ORIGIN=http://localhost:5173
-```
+数据库名称、用户名、密码、地址和端口对所有模型完全相同。唯一不同的是 schema：
 
-程序必须直接读取这些变量，不得要求人工复制、补充或批准。
+- `SUBMISSION_ID` 是当前模型的小写 kebab-case 名称，例如 `openai-5-6-sol`。
+- `DATABASE_SCHEMA` 固定按 `bench_` + `SUBMISSION_ID` 中的连字符替换为下划线得到，
+  例如 `bench_openai_5_6_sol`。
+- `npm run db:migrate` 必须在 schema 不存在时创建它，并且只在该 schema 中执行迁移。
+- 数据库连接和 ORM 必须显式使用 `DATABASE_SCHEMA`；不得在 `public` 或其他提交的
+  schema 中创建、读取、修改或删除业务数据。
 
 ## 必须实现的功能
 

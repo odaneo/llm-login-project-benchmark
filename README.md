@@ -3,14 +3,21 @@
 本基准要求模型完成 `TASK.md`，并叠加其中一种运行协议。模型只能修改
 `workspace/`，且不得使用 Superpowers。
 
-使用 `docker compose up -d` 启动 PostgreSQL。重置数据库时运行：
+`.env.example` 是本基准的固定公共配置。使用它启动 PostgreSQL：
 
 ```sh
-docker compose down -v
-docker compose up -d
+docker compose --env-file .env.example up -d
 ```
 
-运行器会在执行提交命令前，为两种模式注入 `TASK.md` 中相同的环境变量。
+需要清空整个数据库时运行：
+
+```sh
+docker compose --env-file .env.example down -v
+docker compose --env-file .env.example up -d
+```
+
+运行器会先加载 `.env.example`，再按当前模型覆盖 `SUBMISSION_ID` 和
+`DATABASE_SCHEMA`。数据库、用户名和密码对所有模型相同；每个模型只使用自己的 schema。
 为便于复现，每次运行都应随结果记录以下命令的输出：
 
 ```sh
